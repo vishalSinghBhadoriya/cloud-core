@@ -117,7 +117,7 @@ dialog[open] {
   }
 }
 footer {
-  background: #084de2;
+  background: var(--ink);
   color: white;
   --line: #ffffff52;
 }
