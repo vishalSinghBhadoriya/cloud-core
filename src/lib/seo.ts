@@ -1,4 +1,10 @@
-export const origin = new URL(process.env.SITE_URL || 'http://localhost:3000')
+const production = process.env.NODE_ENV === 'production'
+const configured = process.env.SITE_URL
+export const origin = new URL(
+  production && (!configured || new URL(configured).hostname === 'localhost')
+    ? 'https://cloud-core-six.vercel.app'
+    : configured || 'http://localhost:3000',
+)
 export function seo(path: string, title: string, description: string) {
   return {
     title,
