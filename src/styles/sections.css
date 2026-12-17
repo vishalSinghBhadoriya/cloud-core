@@ -1,0 +1,426 @@
+.manifesto .label i,
+.principles .label i {
+  color: #073fad;
+}
+.manifesto {
+  background: var(--stone);
+  overflow: hidden;
+}
+.manifesto h2 {
+  font-size: clamp(2.6rem, 7.3vw, 11.5rem);
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.075em;
+}
+.manifesto h2 span {
+  display: block;
+  margin-left: 12vw;
+}
+.studioBottom {
+  display: grid;
+  grid-template-columns: 56% 31%;
+  justify-content: space-between;
+  align-items: end;
+  margin-top: 4vw;
+}
+.architecture {
+  overflow: hidden;
+  aspect-ratio: 1.82;
+  background: #a8a9a4;
+}
+.architecture img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  filter: grayscale(1) sepia(0.1);
+}
+.studioBottom p {
+  font-size: clamp(1.16rem, 1.8vw, 2.45rem);
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  margin-bottom: 2.6vw;
+}
+.explorer {
+  margin-top: 5vw;
+  display: grid;
+  grid-template-columns: 55% 39%;
+  justify-content: space-between;
+  align-items: start;
+}
+.tablist button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 2vw;
+  border-top: 1px solid var(--line);
+  padding: 1.72vw 0;
+  font: 500 clamp(1.35rem, 2.45vw, 3.6rem)/1.15 var(--display);
+  letter-spacing: -0.055em;
+}
+.tablist button:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.tablist button small {
+  font: 400 0.8rem var(--mono);
+}
+.tablist button svg {
+  margin-left: auto;
+  opacity: 0;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+  transform: translate(-6px, 6px);
+}
+.tablist button[aria-selected='true'],
+.tablist button:hover {
+  color: #064ada;
+}
+.tablist button[aria-selected='true'] svg,
+.tablist button:hover svg {
+  opacity: 1;
+  transform: none;
+}
+.servicePanels {
+  position: relative;
+  border-top: 1px solid var(--ink);
+  padding-top: 18px;
+}
+.panel > div {
+  animation: enter 0.35s;
+}
+.panelControls {
+  display: flex;
+  position: absolute;
+  top: 10px;
+  right: 0;
+  z-index: 1;
+}
+.panelControls button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 40px;
+  border: 1px solid var(--line);
+}
+.panelControls button + button {
+  border-left: none;
+}
+.sculpture {
+  background: url(/images/services.webp) 0 0/300% 300%;
+  aspect-ratio: 1;
+  width: min(82%, 25vw);
+  margin: 0 auto 1vw;
+  mix-blend-mode: multiply;
+  filter: contrast(1.18);
+  animation: liftIn 0.55s ease-out;
+}
+@keyframes liftIn {
+  from {
+    transform: rotate(-6deg) translateY(12px) scale(0.96);
+  }
+}
+.panel .lead {
+  font-weight: 650;
+}
+.panel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 14px 0 22px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.panel li:before {
+  content: '•';
+  margin-right: 7px;
+}
+.story h2,
+.story h1 {
+  font-size: clamp(2.8rem, 6.6vw, 10rem);
+  margin-bottom: 6vw;
+}
+.story h2 span,
+.story h1 span {
+  color: var(--gray);
+}
+.story .enginePanel {
+  position: sticky;
+  top: 8vh;
+  align-self: start;
+  display: grid;
+  justify-items: center;
+  gap: 3vh;
+}
+.stageControl {
+  width: min(85%, 430px);
+}
+.stageControl p {
+  font: 400 0.86rem var(--mono);
+  color: var(--gray);
+}
+.stageControl strong {
+  color: white;
+  font-weight: 400;
+}
+.stageControl p span {
+  float: right;
+  color: white;
+}
+.stageControl > div {
+  display: flex;
+  gap: 6px;
+}
+.stageControl a {
+  display: grid;
+  align-items: center;
+  height: 38px;
+  flex: 1;
+}
+.stageControl a:before {
+  content: '';
+  background: #636972;
+  height: 3px;
+  transition: background 0.25s;
+}
+.stageControl a[aria-current]:before,
+.stageControl a:hover:before {
+  background: #5392ff;
+}
+.story ol {
+  padding-left: 26px;
+}
+.story li {
+  position: relative;
+  padding: 0 0 clamp(60px, 9vh, 130px) clamp(46px, 4.2vw, 80px);
+  scroll-margin-top: 35vh;
+}
+.story li:not(:last-child):before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: #656a6e;
+}
+.story .marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-50%);
+  border: 1px solid #646971;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--ink);
+  transition: background 0.3s;
+}
+.story .phaseCode {
+  color: var(--gray);
+  padding-top: 5px;
+}
+.story h3 {
+  margin: 14px 0;
+  font-size: clamp(2.2rem, 4.4vw, 6rem);
+  color: var(--gray);
+}
+.story li p:last-child {
+  color: #d2d4d3;
+  max-width: 36ch;
+  font-size: 1.08rem;
+}
+.story li[data-current] .marker {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+}
+.story li[data-current] h3 {
+  color: white;
+}
+.ecosystem {
+  background: var(--paper);
+}
+.layerMap {
+  position: relative;
+  padding-left: 54%;
+  margin-top: 5vw;
+  min-height: 33vw;
+}
+.layer svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46%;
+  fill: var(--stone);
+  stroke: var(--ink);
+  visibility: hidden;
+}
+.layer:has(details[open]) svg,
+.layerMap:not(:has(details[open])) .layer:first-child svg {
+  visibility: visible;
+}
+.layer svg .current {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.layer:has(details[open]) path {
+  animation: drawLine 0.85s ease-out;
+  stroke-dasharray: 850;
+}
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 850;
+  }
+}
+.layer details[open] summary {
+  color: #064ada;
+}
+.layer summary {
+  align-items: center;
+  justify-content: start;
+}
+.layer small {
+  font: 400 0.8rem var(--mono);
+}
+.layer summary:after {
+  margin-left: auto;
+}
+.layer p {
+  font-size: 1.08rem;
+}
+.principles {
+  background: var(--stone);
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  gap: 3vw;
+}
+.principles > .label {
+  align-self: start;
+}
+.principles h2 {
+  max-width: 15ch;
+  font-size: clamp(3rem, 7.6vw, 11rem);
+}
+.principleList {
+  grid-column: 1/-1;
+  margin-top: 4vw;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 4vw;
+  counter-reset: principle;
+}
+.principleList article {
+  border-top: 1px solid var(--ink);
+  padding-top: 18px;
+  counter-increment: principle;
+}
+.principleList article:before {
+  display: block;
+  content: counter(principle, decimal-leading-zero);
+  font: 500 clamp(3.8rem, 7vw, 9rem)/1 var(--display);
+  letter-spacing: -0.09em;
+  margin-bottom: 3vw;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink);
+}
+.principleList article:nth-child(2) {
+  margin-top: 4vw;
+}
+.principleList article:nth-child(2):before {
+  color: var(--ink);
+}
+.principleList article:nth-child(3) {
+  margin-top: 8vw;
+}
+.principleList article p {
+  margin-top: 16px;
+  max-width: 40ch;
+}
+@media (max-width: 850px) {
+  .manifesto h2 span {
+    margin: 0;
+  }
+  .studioBottom,
+  .explorer,
+  .principles,
+  .principleList {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .studioBottom {
+    margin-top: 32px;
+  }
+  .studioBottom p {
+    margin-bottom: 18px;
+  }
+  .explorer {
+    margin-top: 32px;
+  }
+  .tablist {
+    display: flex;
+    overflow-x: auto;
+    gap: 22px;
+    padding: 5px 4px 14px;
+    scrollbar-width: thin;
+  }
+  .tablist button {
+    width: auto;
+    flex-shrink: 0;
+    border: none !important;
+    gap: 8px;
+  }
+  .tablist button svg {
+    display: none;
+  }
+  .sculpture {
+    width: min(68%, 300px);
+    margin: 12px auto;
+  }
+  .story .enginePanel {
+    top: 0;
+    z-index: 1;
+    background: var(--ink);
+    padding: 12px 0 0;
+    gap: 0;
+  }
+  .story li {
+    scroll-margin-top: 49svh;
+  }
+  .story .marker {
+    width: 38px;
+    height: 38px;
+  }
+  .story ol {
+    padding-left: 20px;
+  }
+  .story li p:last-child {
+    font-size: 1rem;
+  }
+  .layerMap {
+    padding: clamp(220px, 58vw, 330px) 0 0;
+    margin-top: 30px;
+  }
+  .layer svg {
+    width: min(76%, 400px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .principles > .label {
+    margin: 0;
+  }
+  .principleList article:nth-child(n) {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 20% 1fr;
+    column-gap: 14px;
+  }
+  .principleList article:before {
+    grid-row: 1/3;
+    font-size: clamp(2.9rem, 12vw, 5rem);
+  }
+  .principleList article p {
+    margin-top: 10px;
+  }
+}
