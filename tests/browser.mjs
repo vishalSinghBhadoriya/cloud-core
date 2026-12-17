@@ -45,7 +45,7 @@ try {
       assert.equal(r.status(), 200, path)
     }
     console.log('links', links.length)
-    for (const width of [1440, 820, 390, 320]) {
+    for (const width of [1440, 1024, 768, 430, 414, 390, 375, 360, 320]) {
       await p.setViewportSize({ width, height: 850 })
       if (width === 390) {
         await p.goto(root)
@@ -58,6 +58,7 @@ try {
       }
       for (const path of links) {
         await p.goto(root + path, { waitUntil: 'domcontentloaded' })
+        await p.evaluate(()=>document.fonts.ready)
         const overflow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)
         assert.equal(overflow, 0, width + ' ' + path)
       }
@@ -67,7 +68,15 @@ try {
     await next.click()
     await p.waitForSelector('form [role=alert]:not(:empty)')
     await p.locator('fieldset input').first().check()
-    for (const k of ['budget', 'timeline']) await p.locator('[name=' + k + ']').fill('Flexible')
+    await p.locator('[name=budget]').fill('Flexible')
+    await p.locator('.timeline >button').last().click()
+    await p.locator('.timeline >button').first().click()
+    await p.waitForSelector('.calendar button:focus')
+ await p.keyboard.press('ArrowRight')
+ await p.waitForSelector('.calendar button[tabindex="0"]:focus')
+    await p.keyboard.press('Enter')
+    await p.waitForSelector('.calendar', { state: 'hidden' })
+    assert.match(await p.locator('#chosen').innerText(), /[0-9]{4}/)
     await next.click()
     for (const k of ['name', 'company', 'email'])
       await p.locator('[name=' + k + ']').fill(k === 'email' ? 'test@example.com' : 'QA')
@@ -76,10 +85,20 @@ try {
     await p.locator('[name=consent]').check()
     if (process.env.LOCAL_UNCONFIGURED_FORM !== 'true')
       throw Error('Only run the form test on a local server with no mail credentials.')
+    const posted = p.waitForRequest(
+      (r) => r.url().endsWith('/api/enquiry') && r.method() === 'POST',
+    )
     await p.getByText('Send enquiry').click()
+    const payload = (await posted).postDataJSON()
+    assert.match(payload.timeline, /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)
     await p.getByText(/not configured/).waitFor()
     console.log('form OK', await p.locator('form [role=alert]').textContent())
-    for (const data of [{}, { website: 'bot' }])
+    for (const data of [
+      {},
+      { website: 'bot' },
+      { ...payload, timeline: '2000-01-01' },
+      { ...payload, timeline: '2027-02-31' },
+    ])
       assert.equal((await p.request.post(root + '/api/enquiry', { data })).status(), 400)
     console.log('QA complete')
   }

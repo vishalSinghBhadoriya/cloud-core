@@ -1,8 +1,8 @@
 import { services } from '@/data/services'
 import { notFound } from 'next/navigation'
 import { seo, org } from '@/lib/seo'
-import { Intro, Invite } from '@/components/ui/Intro'
-import { Tools, Work } from '@/sections/content'
+import { Intro } from '@/components/ui/Intro'
+import { Tools } from '@/sections/content'
 type Props = { params: Promise<{ slug: string }> }
 export function generateStaticParams() {
   return services.map(({ slug }) => ({ slug }))
@@ -41,7 +41,6 @@ export default async function Service(props: Props) {
         <p className="label mb-8">Our approach</p>
         <h2>{s.approach}</h2>
       </section>
-      <Work slug={s.slug} />
       <section className="blocker split">
         <h2>Questions</h2>
         <div>
@@ -58,7 +57,7 @@ export default async function Service(props: Props) {
           </details>
         </div>
       </section>
-      <Invite />
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

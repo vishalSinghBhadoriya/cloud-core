@@ -18,7 +18,7 @@ export default function Motion() {
       gsap.registerPlugin(ScrollTrigger)
       const ctx = gsap.context(() => {
         const image = document.querySelector('.architecture img')
-        if (image)
+        if (image && innerWidth > 850)
           gsap.fromTo(
             image,
             { yPercent: -5 },
@@ -33,12 +33,14 @@ export default function Motion() {
               },
             },
           )
-        for (const el of document.querySelectorAll('.manifesto h2,.architecture,.project img')) {
+        for (const el of document.querySelectorAll(
+          '.manifesto h2,.architecture,.project>a,.beliefs p',
+        )) {
           gsap.from(el, {
             scrollTrigger: { trigger: el, start: 'top 90%', once: true },
             duration: 0.75,
-            y: 32,
-            clipPath: 'inset(0 0 50% 0)',
+            y: innerWidth < 851 ? 12 : 32,
+            clipPath: 'inset(0 0 20% 0)',
             ease: 'power3.out',
           })
         }

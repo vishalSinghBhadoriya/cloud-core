@@ -41,8 +41,8 @@ export async function POST(req: Request) {
       replyTo: d.email,
       subject: 'Cloud Core project enquiry',
       text: Object.entries(d)
-        .filter(([k]) => k !== 'website')
-        .map(([k, v]) => k + ': ' + v)
+        .filter(([k]) => k !== 'website' && k !== 'zone')
+        .map(([k, v]) => (k === 'timeline' ? 'Expected completion' : k) + ': ' + v)
         .join('\n\n'),
     })
     return error || !data?.id ? fail(502) : Response.json({ sent: true })

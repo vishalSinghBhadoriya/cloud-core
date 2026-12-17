@@ -18,21 +18,21 @@
 }
 .studioBottom {
   display: grid;
-  grid-template-columns: 56% 31%;
+  grid-template-columns: 61% 32%;
   justify-content: space-between;
   align-items: end;
   margin-top: 4vw;
 }
 .architecture {
   overflow: hidden;
-  aspect-ratio: 1.82;
+  aspect-ratio: 1.78;
   background: #a8a9a4;
 }
 .architecture img {
   width: 100%;
   height: 112%;
   object-fit: cover;
-  filter: grayscale(1) sepia(0.1);
+  object-position: 50% 48%;
 }
 .studioBottom p {
   font-size: clamp(1.16rem, 1.8vw, 2.45rem);
@@ -422,5 +422,40 @@
   }
   .principleList article p {
     margin-top: 10px;
+  }
+}
+
+@media (max-width: 850px) {
+  .architecture {
+    aspect-ratio: 1.42;
+  }
+  .explorer,
+  .layerMap,
+  .split,
+  .row,
+  .story ol,
+  .tablist {
+    min-width: 0;
+  }
+  .explorer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tablist button,
+  .story button,
+  .actions button,
+  .instrument button {
+    min-height: 44px;
+  }
+  .story li {
+    scroll-margin-top: min(49svh, 420px);
+  }
+}
+@media (max-height: 480px) {
+  .story .enginePanel {
+    position: relative;
+    top: auto;
+  }
+  .story li {
+    scroll-margin-top: 16px;
   }
 }

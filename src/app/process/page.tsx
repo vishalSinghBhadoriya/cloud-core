@@ -1,4 +1,3 @@
-import { Invite } from '@/components/ui/Intro'
 import { seo } from '@/lib/seo'
 import { Story } from '@/sections/content'
 
@@ -11,7 +10,6 @@ export default function Page() {
   return (
     <>
       <Story page />
-      <Invite />
     </>
   )
 }

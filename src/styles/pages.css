@@ -72,27 +72,6 @@ article img {
 .workTitle {
   padding-inline: var(--pad);
 }
-.project {
-  display: block;
-  overflow: hidden;
-  width: 80%;
-  margin-top: 6vw;
-}
-.project:nth-child(odd) {
-  width: 62%;
-  margin-left: auto;
-}
-.project img {
-  transition: transform 0.6s;
-  margin-bottom: 24px;
-}
-.project h3 {
-  font-size: clamp(2.2rem, 4.2vw, 7rem);
-  margin: 12px 0;
-}
-.project:hover img {
-  transform: scale(1.025);
-}
 @media (max-width: 850px) {
   .introHeading:has(svg) {
     flex-direction: column-reverse;
@@ -113,5 +92,255 @@ article img {
   }
   .intro h1 {
     margin: 35px 0;
+  }
+}
+
+.workEmpty,
+.project {
+  display: grid;
+  grid-template-columns: 60% minmax(0, 1fr);
+  gap: 5vw;
+  align-items: center;
+  margin-block: 4vw 7vw;
+  overflow-wrap: anywhere;
+}
+.workEmpty {
+  padding-right: var(--pad);
+}
+.workEmpty h2,
+.project h3 {
+  font-size: clamp(2.3rem, 4vw, 6rem);
+  margin: 20px 0;
+}
+.project:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1fr) 60%;
+}
+.project:nth-of-type(even) > a {
+  order: 2;
+}
+.project > a {
+  overflow: clip;
+  background: var(--stone);
+}
+.project img,
+.caseStudy img,
+.caseStudy video {
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.project img {
+  aspect-ratio: 1.55;
+  object-fit: contain;
+  transition: scale 0.55s;
+}
+@media (hover: hover) {
+  .project > a:hover img {
+    scale: 1.025;
+  }
+}
+.project .secondary,
+.workEmpty a {
+  margin: 20px 20px 0 0;
+}
+.stackLine {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+.caseStudy {
+  margin: 0 var(--pad) 6vw;
+  overflow-wrap: anywhere;
+}
+.caseNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-block: 32px;
+}
+.caseStudy h2 {
+  margin: 0;
+}
+.caseStudy .row {
+  padding-block: 4vw;
+}
+.caseGallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vw;
+  align-items: center;
+  margin-block: 4vw;
+}
+.caseGallery img:first-child {
+  grid-column: 1/-1;
+}
+@media (max-width: 850px) {
+  .workEmpty,
+  .project:nth-of-type(n),
+  .caseGallery {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    margin: 0 0 40px;
+  }
+  .project:nth-of-type(n) > a {
+    order: 0;
+  }
+  .project img {
+    aspect-ratio: auto;
+  }
+  .workEmpty {
+    padding: 0;
+  }
+  .workEmpty div {
+    padding-inline: var(--pad);
+  }
+  .workTitle {
+    margin-block: 30px;
+    font-size: 12vw;
+  }
+  .caseStudy .row {
+    gap: 12px;
+    padding-block: 26px;
+  }
+}
+
+.aboutHero {
+  border: none;
+}
+.aboutHero h1 {
+  font-size: 8.3vw;
+  letter-spacing: -0.075em;
+}
+.aboutHero h1 span {
+  color: var(--accent);
+}
+.aboutHero img {
+  width: 100%;
+  height: clamp(230px, 32vw, 660px);
+  object-fit: cover;
+  margin: 4vw 0;
+}
+.aboutHero .lead {
+  margin-left: auto;
+  max-width: 50ch;
+}
+.identity,
+.cycle {
+  background: var(--stone);
+}
+.identity > .label {
+  align-self: start;
+}
+.identity h2,
+.vision h2,
+.founders h2 {
+  margin-bottom: 32px;
+}
+.beliefs p {
+  font: 500 6vw/1.16 var(--display);
+  letter-spacing: -0.065em;
+}
+.beliefs p:nth-child(odd) {
+  text-align: right;
+  color: #a7c3ff;
+}
+.disciplines .split {
+  align-items: center;
+  margin-top: 3vw;
+}
+.disciplines svg {
+  max-width: 100%;
+  width: 100%;
+  color: #929697;
+}
+.disciplines g {
+  transition: color 0.45s;
+}
+.disciplines .lit {
+  color: var(--accent);
+}
+.disciplines button {
+  font: 500 clamp(1.1rem, 2vw, 2.5rem) var(--display);
+  text-align: left;
+  width: 100%;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.disciplines button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.disciplines button + p {
+  max-width: 42ch;
+  padding-bottom: 22px;
+  animation: enter 0.32s;
+}
+.cycle ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 5vw;
+}
+.cycle li {
+  border-top: 1px solid var(--line);
+}
+.cycle a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 16px;
+  font: 500 2rem var(--display);
+  letter-spacing: -0.04em;
+}
+.founders img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.founders p {
+  margin: 12px 0;
+}
+.founders a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
+.vision {
+  background: var(--accent);
+  color: white;
+}
+.vision h2 {
+  max-width: 21ch;
+}
+.vision .lead {
+  margin-left: auto;
+}
+@media (max-width: 850px) {
+  .aboutHero h1 {
+    font-size: 11vw;
+  }
+  .aboutHero img {
+    margin: 24px 0;
+  }
+  .beliefs p {
+    font-size: 7.55vw;
+    line-height: 1.45;
+  }
+  .cycle ol {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .cycle a {
+    font-size: 1.55rem;
+    padding-block: 10px;
+  }
+  .disciplines svg {
+    max-width: 320px;
+    margin: auto;
+  }
+  .identity > .label {
+    margin: 0;
   }
 }

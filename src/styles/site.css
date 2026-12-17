@@ -226,3 +226,36 @@ details p {
     scroll-behavior: auto !important;
   }
 }
+
+.secondary,
+.label a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 850px) {
+  .blocker {
+    padding-block: clamp(44px, 9vw, 68px);
+  }
+  .blocker > .label {
+    margin-bottom: 24px;
+  }
+  h1,
+  h2,
+  h3,
+  summary {
+    overflow-wrap: anywhere;
+  }
+  .formProgress {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 365px) {
+  :root {
+    --pad: 16px;
+  }
+  .heroLinks .btn {
+    padding-inline: 12px;
+    gap: 12px;
+  }
+}

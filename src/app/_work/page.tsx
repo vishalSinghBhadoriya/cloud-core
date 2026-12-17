@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Invite } from '@/components/ui/Intro'
+
 import { seo } from '@/lib/seo'
 import { Work } from '@/sections/content'
 
@@ -14,9 +14,10 @@ export default function Page() {
       <p className="workTrail label">
         <Link href="/">Home</Link> / Work
       </p>
-      <h1 className="workTitle">Our work.</h1>
+      <h1 className="workTitle">
+        Selected work<span className="period">.</span>
+      </h1>
       <Work empty />
-      <Invite />
     </>
   )
 }

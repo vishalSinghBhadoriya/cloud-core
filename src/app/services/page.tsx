@@ -1,4 +1,3 @@
-import { Invite } from '@/components/ui/Intro'
 import { seo } from '@/lib/seo'
 import { Expertise, Stack } from '@/sections/content'
 
@@ -12,7 +11,6 @@ export default function Page() {
     <>
       <Expertise page />
       <Stack />
-      <Invite />
     </>
   )
 }

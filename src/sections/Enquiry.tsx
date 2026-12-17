@@ -1,7 +1,8 @@
 ﻿'use client'
 import Link from 'next/link'
 import { useState, useRef } from 'react'
-import { useForm } from 'react-hook-form'
+import Timeline from './Timeline'
+import { Controller, useForm } from 'react-hook-form'
 import { services } from '@/data/services'
 import type { Brief } from '@/lib/schema'
 import './form.css'
@@ -14,10 +15,11 @@ export default function Enquiry({ page = false }: { page?: boolean }) {
   const Title = page ? 'h1' : 'h2'
   const {
     register,
+    control,
     handleSubmit,
     setFocus,
     formState: { isSubmitting },
-  } = useForm<Brief>({ defaultValues: { services: [], website: '', consent: false } })
+  } = useForm<Brief>({ defaultValues: { services: [], timeline: '', website: '', consent: false } })
   const [step, go] = useState(0),
     [error, report] = useState(''),
     title = useRef<HTMLHeadingElement>(null)
@@ -48,7 +50,7 @@ export default function Enquiry({ page = false }: { page?: boolean }) {
       const res = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, zone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
         signal: AbortSignal.timeout(15000),
       })
       if (res.ok) return change(3)
@@ -106,14 +108,13 @@ export default function Enquiry({ page = false }: { page?: boolean }) {
                 maxLength={120}
               />
             </label>
-            <label>
-              Expected timeline
-              <input
-                {...register('timeline')}
-                placeholder="Launch date or flexible"
-                maxLength={120}
-              />
-            </label>
+            <Controller
+              name="timeline"
+              control={control}
+              render={({ field }) => (
+                <Timeline trigger={field.ref} value={field.value} onChange={field.onChange} />
+              )}
+            />
           </>
         )}
         {step === 1 && (

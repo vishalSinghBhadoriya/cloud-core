@@ -1,4 +1,4 @@
-import { Intro, Invite } from '@/components/ui/Intro'
+import { Intro } from '@/components/ui/Intro'
 import { seo } from '@/lib/seo'
 
 export const metadata = seo('/terms', 'Terms', 'These terms cover use of the Cloud Core website.')
@@ -28,7 +28,6 @@ export default function Page() {
           practices.
         </p>
       </article>
-      <Invite />
     </>
   )
 }

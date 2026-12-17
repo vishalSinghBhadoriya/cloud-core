@@ -35,7 +35,7 @@ export function useEngineVisible(host: RefObject<HTMLDivElement | null>, story: 
         active = entry.isIntersecting
         check()
       },
-      { rootMargin: '80px' },
+      { rootMargin: '0px' },
     )
     observer.observe(element)
     // Keep the first frame light on touch devices until a visitor engages.

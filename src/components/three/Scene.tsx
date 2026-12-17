@@ -11,11 +11,11 @@ function Model({ story, explode, loaded }: Props) {
   const model = useMemo(() => build(low), [low])
   const canvas = useThree((s) => s.gl.domElement),
     invalidate = useThree((s) => s.invalidate)
-  const state = useRef({ x: 0, y: 0, p: 0, start: 0, spread: 0.31, ready: false })
+  const state = useRef({ x: 0, y: 0, p: 0, start: 0, spread: 0, ready: false })
   useEffect(() => {
     const s = state.current
     function move(e: PointerEvent) {
-      if (!low) {
+      if (!low && !story && e.pointerType === 'mouse') {
         s.x = e.clientX / innerWidth - 0.5
         s.y = e.clientY / innerHeight - 0.5
         invalidate()
@@ -39,10 +39,12 @@ function Model({ story, explode, loaded }: Props) {
       invalidate()
     }
     function lost() {
+      s.ready = false
       loaded(false)
     }
     scroll()
-    window.addEventListener('pointermove', move)
+    if (!low && !story && matchMedia('(pointer:fine)').matches)
+      window.addEventListener('pointermove', move)
     window.addEventListener('scroll', scroll)
     canvas.addEventListener('webglcontextlost', lost)
     return () => {
@@ -115,7 +117,12 @@ export default function Scene(props: Props) {
   return (
     <Canvas
       frameloop="demand"
-      dpr={[1, 1.5]}
+      dpr={[
+        1,
+        typeof window !== 'undefined' && matchMedia('(pointer:coarse), (max-width: 600px)').matches
+          ? 1.15
+          : 1.5,
+      ]}
       gl={{ alpha: true, antialias: true }}
       camera={{ position: [0, 0, 12], fov: 33 }}
     >

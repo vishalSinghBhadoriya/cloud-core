@@ -31,15 +31,4 @@ export function Intro({
     </section>
   )
 }
-export function Invite() {
-  return (
-    <section className="blocker">
-      <h2>Let?s build together.</h2>
-      <Link className="btn" href="/contact">
-        Start a Project
-      </Link>
-    </section>
-  )
-}
-
 import { Diagram } from './Diagram'

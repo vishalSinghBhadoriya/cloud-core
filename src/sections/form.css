@@ -169,3 +169,63 @@ button:disabled {
     align-self: start;
   }
 }
+
+.timeline {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.timeline button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.timeline > button:first-of-type,
+.calendar > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.timeline > button:first-of-type {
+  border-bottom: 1px solid var(--line);
+}
+.timeline > button:last-child {
+  justify-self: start;
+  color: var(--accent);
+  padding-inline: 12px;
+  border: 1px solid;
+}
+.calendar {
+  background: #fff;
+  padding: clamp(4px, 1vw, 16px);
+  max-width: 420px;
+}
+.calendar section {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+.calendar small {
+  padding-block: 10px;
+  color: var(--muted);
+}
+.calendar > div button {
+  width: 44px;
+}
+.calendar button:disabled {
+  color: #aaa;
+  cursor: default;
+}
+.calendar button[aria-current] {
+  box-shadow: inset 0 -2px var(--accent);
+}
+.timeline button[aria-pressed='true'],
+.calendar button:enabled:hover {
+  background: var(--accent);
+  color: white;
+}
+.calendar button:focus-visible {
+  outline-offset: -3px;
+  outline: 2px solid var(--ink);
+}

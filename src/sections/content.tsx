@@ -24,11 +24,11 @@ export function Manifesto() {
       <div className="studioBottom">
         <div className="architecture">
           <Image
-            sizes="(max-width: 850px) 90vw, 50vw"
-            src="/images/architecture.webp"
-            width={1672}
-            height={941}
-            alt="Layered concrete terraces curving above glass walls"
+            sizes="(max-width: 850px) 90vw, 56vw"
+            src="/images/stair.webp"
+            width={1774}
+            height={887}
+            alt="Cobalt spiral staircase between curved concrete terraces"
           />
         </div>
         <div>
@@ -115,7 +115,7 @@ export function Team() {
     (f) => f.name && f.role && f.photo && f.biography && f.linkedin && f.expertise.length,
   )
   return team.length ? (
-    <section className="blocker">
+    <section className="blocker founders">
       <h2>People behind Cloud Core</h2>
       <div className="grid md:grid-cols-3 gap-10">
         {team.map((f) => (
@@ -136,26 +136,57 @@ export function Work({ slug, empty = false }: { slug?: string; empty?: boolean }
   const list = projects.filter((p) => !slug || p.services.includes(slug))
   return list.length ? (
     <section className="blocker portfolio">
-      <h2>{slug ? 'Related' : 'Selected'} work</h2>
-      {list.map((p) => (
-        <Link className="project" href={'/work/' + p.slug} key={p.slug}>
-          <Image width={1400} height={900} src={p.cover} alt={p.title} />
-          <p className="technical">
-            {p.category} / {p.type}
-          </p>
-          <h3>{p.title}</h3>
-          <p>{p.technologies.join(', ')}</p>
-        </Link>
+      {!empty && <h2>{slug ? 'Related' : 'Selected'} work</h2>}
+      {list.map((p, i) => (
+        <article className="project" key={p.slug}>
+          <Link tabIndex={-1} aria-hidden="true" href={'/work/' + p.slug}>
+            <Image
+              sizes="(max-width:850px) 94vw, 55vw"
+              width={1400}
+              height={900}
+              src={p.cover}
+              alt=""
+            />
+          </Link>
+          <div>
+            <p className="technical">
+              {String(i + 1).padStart(2, '0')} / {p.category} · {p.type}
+            </p>
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+            <p className="stackLine">{p.technologies.join(' · ')}</p>
+            <Link className="secondary" href={'/work/' + p.slug}>
+              Case study ↗
+            </Link>
+            {p.live && (
+              <a className="secondary" href={p.live}>
+                Live project ↗
+              </a>
+            )}
+          </div>
+        </article>
       ))}
     </section>
   ) : empty ? (
-    <section className="blocker">
-      <p className="lead">
-        Case studies are coming soon. See how we work from first brief to launch.
-      </p>
-      <Link className="btn" href="/process">
-        Our Process
-      </Link>
+    <section className="workEmpty">
+      <Image
+        src="/images/architecture.webp"
+        alt=""
+        width={1672}
+        height={941}
+        sizes="(max-width:850px) 100vw, 60vw"
+      />
+      <div>
+        <p className="label">Case studies</p>
+        <h2>Coming soon.</h2>
+        <p>
+          In the meantime, follow a project from its first design sketch to deployment and ongoing
+          support.
+        </p>
+        <Link className="secondary" href="/process">
+          Explore our process ↗
+        </Link>
+      </div>
     </section>
   ) : null
 }

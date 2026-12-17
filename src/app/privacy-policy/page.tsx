@@ -1,4 +1,4 @@
-import { Intro, Invite } from '@/components/ui/Intro'
+import { Intro } from '@/components/ui/Intro'
 import { seo } from '@/lib/seo'
 
 export const metadata = seo(
@@ -32,7 +32,6 @@ export default function Page() {
           deletion, or to withdraw consent.
         </p>
       </article>
-      <Invite />
     </>
   )
 }

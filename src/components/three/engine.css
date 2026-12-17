@@ -50,8 +50,8 @@
   position: absolute;
   top: 19%;
   right: 9.6%;
-  font: 400 .68rem var(--mono);
-  letter-spacing: .1em;
+  font: 400 0.68rem var(--mono);
+  letter-spacing: 0.1em;
   writing-mode: vertical-rl;
   color: var(--muted);
 }
@@ -189,5 +189,25 @@
 @media (max-width: 380px) {
   .instrument .label:before {
     display: none;
+  }
+}
+
+.hero .drawing {
+  background: radial-gradient(ellipse at 50% 48%, #fff 0%, #ffffff70 35%, transparent 68%);
+}
+.hero .drawing circle {
+  display: block;
+  stroke: #77859d;
+  stroke-width: 1;
+}
+.render canvas {
+  touch-action: pan-y;
+}
+@media (max-width: 850px) {
+  .hero .engine {
+    padding-top: 20px;
+  }
+  .instrument button {
+    min-height: 44px;
   }
 }
