@@ -26,3 +26,7 @@ Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
 .qa*
+
+/supabase/.temp/
+/supabase/.branches/
+/supabase/.cache/

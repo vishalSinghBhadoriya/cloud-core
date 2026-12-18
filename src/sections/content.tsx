@@ -2,7 +2,7 @@
 import Image from 'next/image'
 import { Compass, PenTool, CodeXml, ShieldCheck, Rocket, ChartSpline } from 'lucide-react'
 import { services, stages, technology } from '@/data/services'
-import { projects } from '@/data/projects'
+
 import { founders } from '@/data/founders'
 import Engine from '@/components/three/Engine'
 import StageControl from '@/components/ui/StageControl'
@@ -128,64 +128,6 @@ export function Team() {
             <a href={f.linkedin}>LinkedIn</a>
           </article>
         ))}
-      </div>
-    </section>
-  ) : null
-}
-export function Work({ slug, empty = false }: { slug?: string; empty?: boolean }) {
-  const list = projects.filter((p) => !slug || p.services.includes(slug))
-  return list.length ? (
-    <section className="blocker portfolio">
-      {!empty && <h2>{slug ? 'Related' : 'Selected'} work</h2>}
-      {list.map((p, i) => (
-        <article className="project" key={p.slug}>
-          <Link tabIndex={-1} aria-hidden="true" href={'/work/' + p.slug}>
-            <Image
-              sizes="(max-width:850px) 94vw, 55vw"
-              width={1400}
-              height={900}
-              src={p.cover}
-              alt=""
-            />
-          </Link>
-          <div>
-            <p className="technical">
-              {String(i + 1).padStart(2, '0')} / {p.category} · {p.type}
-            </p>
-            <h3>{p.title}</h3>
-            <p>{p.description}</p>
-            <p className="stackLine">{p.technologies.join(' · ')}</p>
-            <Link className="secondary" href={'/work/' + p.slug}>
-              Case study ↗
-            </Link>
-            {p.live && (
-              <a className="secondary" href={p.live}>
-                Live project ↗
-              </a>
-            )}
-          </div>
-        </article>
-      ))}
-    </section>
-  ) : empty ? (
-    <section className="workEmpty">
-      <Image
-        src="/images/architecture.webp"
-        alt=""
-        width={1672}
-        height={941}
-        sizes="(max-width:850px) 100vw, 60vw"
-      />
-      <div>
-        <p className="label">Case studies</p>
-        <h2>Coming soon.</h2>
-        <p>
-          In the meantime, follow a project from its first design sketch to deployment and ongoing
-          support.
-        </p>
-        <Link className="secondary" href="/process">
-          Explore our process ↗
-        </Link>
       </div>
     </section>
   ) : null

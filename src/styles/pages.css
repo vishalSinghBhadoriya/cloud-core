@@ -1,14 +1,12 @@
 .intro {
   border: 0;
 }
-.intro h1,
-.workTitle {
+.intro h1 {
   margin: 5vw 0 3vw;
   max-width: 17ch;
   overflow-wrap: anywhere;
 }
-.intro .label,
-.workTrail {
+.intro .label {
   flex-wrap: wrap;
 }
 .introHeading {
@@ -66,12 +64,6 @@ article img {
 .blocker .lead + .btn {
   margin-top: 30px;
 }
-.workTrail {
-  padding: 6vw var(--pad) 0;
-}
-.workTitle {
-  padding-inline: var(--pad);
-}
 @media (max-width: 850px) {
   .introHeading:has(svg) {
     flex-direction: column-reverse;
@@ -87,123 +79,9 @@ article img {
   .introHeading:has(svg) h1 {
     font-size: 10vw;
   }
-  .project:nth-child(n) {
-    width: 100%;
-  }
+
   .intro h1 {
     margin: 35px 0;
-  }
-}
-
-.workEmpty,
-.project {
-  display: grid;
-  grid-template-columns: 60% minmax(0, 1fr);
-  gap: 5vw;
-  align-items: center;
-  margin-block: 4vw 7vw;
-  overflow-wrap: anywhere;
-}
-.workEmpty {
-  padding-right: var(--pad);
-}
-.workEmpty h2,
-.project h3 {
-  font-size: clamp(2.3rem, 4vw, 6rem);
-  margin: 20px 0;
-}
-.project:nth-of-type(even) {
-  grid-template-columns: minmax(0, 1fr) 60%;
-}
-.project:nth-of-type(even) > a {
-  order: 2;
-}
-.project > a {
-  overflow: clip;
-  background: var(--stone);
-}
-.project img,
-.caseStudy img,
-.caseStudy video {
-  width: 100%;
-  height: auto;
-  margin: 0;
-}
-.project img {
-  aspect-ratio: 1.55;
-  object-fit: contain;
-  transition: scale 0.55s;
-}
-@media (hover: hover) {
-  .project > a:hover img {
-    scale: 1.025;
-  }
-}
-.project .secondary,
-.workEmpty a {
-  margin: 20px 20px 0 0;
-}
-.stackLine {
-  margin-top: 1rem;
-  color: var(--muted);
-}
-.caseStudy {
-  margin: 0 var(--pad) 6vw;
-  overflow-wrap: anywhere;
-}
-.caseNav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding-block: 32px;
-}
-.caseStudy h2 {
-  margin: 0;
-}
-.caseStudy .row {
-  padding-block: 4vw;
-}
-.caseGallery {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2vw;
-  align-items: center;
-  margin-block: 4vw;
-}
-.caseGallery img:first-child {
-  grid-column: 1/-1;
-}
-@media (max-width: 850px) {
-  .workEmpty,
-  .project:nth-of-type(n),
-  .caseGallery {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 24px;
-    margin: 0 0 40px;
-  }
-  .project:nth-of-type(n) > a {
-    order: 0;
-  }
-  .project img {
-    aspect-ratio: auto;
-  }
-  .workEmpty {
-    padding: 0;
-  }
-  .workEmpty div {
-    padding-inline: var(--pad);
-  }
-  .workTitle {
-    margin-block: 30px;
-    font-size: 12vw;
-  }
-  .caseStudy .row {
-    gap: 12px;
-    padding-block: 26px;
   }
 }
 

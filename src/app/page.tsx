@@ -2,6 +2,7 @@ import { ArrowDown } from 'lucide-react'
 import Engine from '@/components/three/Engine'
 import { Magnetic } from '@/components/ui/Magnetic'
 import { Manifesto, Expertise, Story, Values, Team, Stack } from '@/sections/content'
+import { Work } from '@/sections/Work'
 import Enquiry from '@/sections/Enquiry'
 import { seo } from '@/lib/seo'
 export const metadata = seo(
@@ -41,6 +42,7 @@ export default function Home() {
         </a>
       </section>
       <Manifesto />
+      <Work />
       <Expertise />
       <Story />
       <Stack />

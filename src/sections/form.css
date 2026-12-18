@@ -229,3 +229,64 @@ button:disabled {
   outline-offset: -3px;
   outline: 2px solid var(--ink);
 }
+
+.enquiry .fileBox {
+  padding: 1rem;
+  border: 1px dashed #767973;
+  overflow-wrap: anywhere;
+}
+.fileBox small {
+  display: block;
+  font-weight: 500;
+  margin-top: 4px;
+}
+.fileBox input::file-selector-button {
+  background: var(--ink);
+  color: white;
+  padding: 10px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+.receipt strong {
+  display: block;
+  margin-top: 1rem;
+  font-family: var(--mono);
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.enquiry form .actions button {
+  min-height: 44px;
+}
+.enquiry form label,
+.enquiry form .actions {
+  min-width: 0;
+}
+
+@media (min-width: 851px) {
+  .enquiry .stepMeter {
+    margin-top: 0;
+    align-self: end;
+    position: relative;
+    top: 14px;
+  }
+  .formProgress {
+    align-self: start;
+  }
+  .enquiry .formProgress {
+    padding-bottom: 14px;
+  }
+}
+@media (max-width: 850px) {
+  .enquiry form > label input {
+    font-size: 1rem;
+  }
+  .formProgress h3 {
+    font-size: 1.45rem;
+  }
+  .enquiry .formProgress {
+    gap: 8px;
+  }
+  .enquiry form .fileBox input {
+    font-size: 0.95rem;
+  }
+}

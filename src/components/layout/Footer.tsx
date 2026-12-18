@@ -57,8 +57,8 @@ export default function Footer() {
           </a>
         ))}
       </div>
+      <ContactLinks />
       <div className="footerMenu">
-        <ContactLinks />
         <div className="footLinks">
           {navigation.map(([name, url]) => (
             <Link key={url} href={url}>

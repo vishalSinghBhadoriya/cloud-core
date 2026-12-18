@@ -22,9 +22,11 @@ export default function Page() {
         </p>
         <h2>Processing</h2>
         <p>
-          Our hosting provider handles web requests. We temporarily count requests to limit abuse.
-          Configured enquiries travel through Resend to our email inbox. We keep correspondence as
-          needed for the discussion and applicable obligations.
+          Our hosting provider processes requests. Cloudflare Turnstile checks for automated
+          submissions. We use short-lived rate counters to prevent abuse. Supabase stores your
+          enquiry, private attachments and internal follow-up records. Authorized founders review
+          them, and Resend processes notification and acknowledgement emails. We keep these details
+          as needed for your enquiry and applicable obligations.
         </p>
         <h2>Your choices</h2>
         <p>

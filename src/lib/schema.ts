@@ -20,7 +20,8 @@ export const schema = z
     services: z
       .array(z.enum(services.map((s) => s.name)))
       .min(1, 'Select at least one service.')
-      .max(8),
+      .max(8)
+      .refine((items) => new Set(items).size === items.length, 'Choose each service once.'),
     budget: line,
     timeline: z.union([z.literal('Flexible'), z.iso.date()], {
       error: 'Choose a completion date or select flexible.',

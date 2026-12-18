@@ -1,9 +1,12 @@
+import { projects } from '@/data/projects'
 import { origin } from '@/lib/seo'
 import { services } from '@/data/services'
 export default function sitemap() {
   return [
     '',
     'about',
+    'work',
+    ...projects.map((p) => 'work/' + p.slug),
     'services',
     'process',
     'contact',

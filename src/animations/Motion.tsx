@@ -34,7 +34,7 @@ export default function Motion() {
             },
           )
         for (const el of document.querySelectorAll(
-          '.manifesto h2,.architecture,.project>a,.beliefs p',
+          '.manifesto h2,.architecture,.previewArt,.beliefs p',
         )) {
           gsap.from(el, {
             scrollTrigger: { trigger: el, start: 'top 90%', once: true },

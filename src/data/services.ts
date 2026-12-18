@@ -93,6 +93,7 @@ export const services = [
 export const technology: Record<string, string[]> = {}
 export const navigation = [
   ['Expertise', '/services'],
+  ['Work', '/work'],
   ['About', '/about'],
   ['Process', '/process'],
 ]
