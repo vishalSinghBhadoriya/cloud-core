@@ -287,3 +287,62 @@ footer summary:hover {
   }
 }
 
+.directContact,
+.directContact > div,
+.directContact a {
+  display: flex;
+  align-items: center;
+  gap: 0 clamp(16px, 2.4vw, 48px);
+  flex-wrap: wrap;
+}
+.directContact {
+  justify-content: space-between;
+  padding-block: 18px;
+  font-style: normal;
+  font-weight: 600;
+}
+.directContact a {
+  gap: 10px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.directContact > a {
+  font-size: clamp(1.05rem, 1.55vw, 1.6rem);
+}
+main .directContact {
+  margin-inline: var(--pad);
+}
+main .directContact svg {
+  color: var(--accent);
+}
+footer .directContact {
+  border-bottom: 1px solid var(--line);
+}
+footer .directContact svg {
+  color: #a9caff;
+}
+@media (max-width: 960px) {
+  .directContact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 600px) {
+  .directContact > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    font-size: .9rem;
+  }
+  .directContact div svg {
+    display: none;
+  }
+}
+@media (max-width: 364px) {
+  .directContact > div {
+    grid-template-columns: 1fr;
+  }
+  .directContact div svg {
+    display: block;
+  }
+}

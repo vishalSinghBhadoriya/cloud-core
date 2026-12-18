@@ -96,7 +96,11 @@ export const navigation = [
   ['About', '/about'],
   ['Process', '/process'],
 ]
-export const contact = { email: '', socials: [] as { label: string; url: string }[] }
+export const contact = {
+  email: 'iamcloudcore@gmail.com',
+  phones: ['76830 51095', '96698 68890', '97659 06240'],
+  socials: [] as { label: string; url: string }[],
+}
 export const stages = [
   [
     'Discover',

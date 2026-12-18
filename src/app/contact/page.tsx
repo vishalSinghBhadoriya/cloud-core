@@ -1,5 +1,6 @@
 import { seo } from '@/lib/seo'
 
+import ContactLinks from '@/components/layout/ContactLinks'
 import Enquiry from '@/sections/Enquiry'
 export const metadata = seo(
   '/contact',
@@ -9,6 +10,7 @@ export const metadata = seo(
 export default function Page() {
   return (
     <>
+      <ContactLinks />
       <Enquiry page />
     </>
   )

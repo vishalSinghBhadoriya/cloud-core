@@ -1,3 +1,4 @@
+import ContactLinks from './ContactLinks'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight, ArrowUp } from 'lucide-react'
@@ -50,7 +51,6 @@ export default function Footer() {
           </Link>
         </h2>
         <p>Design, software engineering and cloud infrastructure for your next product.</p>
-        {contact.email && <a href={'mailto:' + contact.email}>{contact.email}</a>}
         {contact.socials.map((s) => (
           <a key={s.url} href={s.url}>
             {s.label}
@@ -58,6 +58,7 @@ export default function Footer() {
         ))}
       </div>
       <div className="footerMenu">
+        <ContactLinks />
         <div className="footLinks">
           {navigation.map(([name, url]) => (
             <Link key={url} href={url}>
